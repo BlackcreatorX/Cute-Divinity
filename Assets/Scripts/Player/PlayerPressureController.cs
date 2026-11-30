@@ -220,6 +220,35 @@ namespace CuteDivinity.Prototype
             UpdateVisuals(dt);
 
             if (transform.position.y < killY) Respawn();
+
+            BroadcastState();
+        }
+
+        // ================== Eventos globales (para UI / audio; el jugador no depende de ellos) ==================
+
+        float lastSanity01 = -1f;
+        float lastNoise01 = -1f;
+        bool wasPressedLastFrame;
+
+        void BroadcastState()
+        {
+            float s = Sanity01;
+            if (Mathf.Abs(s - lastSanity01) > 0.0005f)
+            {
+                lastSanity01 = s;
+                GameEvents.RaiseSanityChanged(s);
+            }
+
+            if (Mathf.Abs(CurrentNoise - lastNoise01) > 0.005f)
+            {
+                lastNoise01 = CurrentNoise;
+                GameEvents.RaiseNoiseChanged(CurrentNoise);
+            }
+
+            // Cada frame mientras se pulsa + un último evento al soltar (IsPressed = false).
+            if (IsPressed || wasPressedLastFrame)
+                GameEvents.RaisePressChanged(new PressSignal(IsPressed, IsHolding, IsPumping, PressDuration, holdThreshold));
+            wasPressedLastFrame = IsPressed;
         }
 
         // ================== Pulsación (Tap vs Hold) ==================
@@ -343,6 +372,7 @@ namespace CuteDivinity.Prototype
             Sanity = Mathf.Clamp(Sanity, 0f, maxSanity);
             if (Sanity <= 0f)
             {
+                GameEvents.RaiseSanityDepleted();
                 Sanity = respawnSanity;
                 Respawn();
             }
@@ -362,6 +392,7 @@ namespace CuteDivinity.Prototype
             Sanity -= caughtPenalty;
             if (Sanity <= 0f) Sanity = respawnSanity;
             Caught?.Invoke();
+            GameEvents.RaisePlayerCaught();
             Respawn();
         }
 
@@ -415,6 +446,7 @@ namespace CuteDivinity.Prototype
             controller.enabled = true;
 
             Respawned?.Invoke();
+            GameEvents.RaisePlayerRespawned();
         }
 
         // ================== Feedback visual ==================

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CuteDivinity.Prototype
 {
-    public enum EyeState { Dormant, Alert, Watching }
+    // EyeState se define en Manager/GameEvents.cs (contrato compartido con la UI).
 
     /// <summary>
     /// Entidad vigilante (ojo cósmico).
@@ -123,7 +123,27 @@ namespace CuteDivinity.Prototype
         }
 
         void OnEnable() => NoiseBus.NoiseEmitted += OnNoise;
-        void OnDisable() => NoiseBus.NoiseEmitted -= OnNoise;
+
+        void OnDisable()
+        {
+            NoiseBus.NoiseEmitted -= OnNoise;
+            // Un ojo desactivado deja de ser una amenaza para el HUD.
+            GameEvents.RaiseEyeChanged(new EyeSignal(GetInstanceID(), EyeState.Dormant, 0f));
+            lastBroadcastState = (EyeState)(-1);
+        }
+
+        // Publica en GameEvents solo cuando algo cambia (la UI escucha; el ojo no sabe que existe).
+        EyeState lastBroadcastState = (EyeState)(-1);
+        float lastBroadcastDetection = -1f;
+
+        void BroadcastIfChanged()
+        {
+            float det = Mathf.Clamp01(detection);
+            if (State == lastBroadcastState && Mathf.Abs(det - lastBroadcastDetection) < 0.005f) return;
+            lastBroadcastState = State;
+            lastBroadcastDetection = det;
+            GameEvents.RaiseEyeChanged(new EyeSignal(GetInstanceID(), State, det));
+        }
 
         void OnNoise(Vector3 position, float amount)
         {
@@ -185,6 +205,7 @@ namespace CuteDivinity.Prototype
             }
 
             UpdateVisuals(dt);
+            BroadcastIfChanged();
         }
 
         Vector3 CurrentLookPoint()
