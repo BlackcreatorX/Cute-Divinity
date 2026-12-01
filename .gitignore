@@ -116,3 +116,5 @@ GUIA_MONTAJE_UI.md
 Docs/*
 Dosc/
 Greybox_Guide.md
+Packages/manifest.json
+Packages/packages-lock.json

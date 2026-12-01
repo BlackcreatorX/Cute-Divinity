@@ -139,7 +139,7 @@ GameObject:
   - component: {fileID: 3575125283974161624}
   - component: {fileID: 1764823155766684060}
   m_Layer: 0
-  m_Name: 'Pupil '
+  m_Name: Pupil
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -229,7 +229,7 @@ GameObject:
   - component: {fileID: 1928939906626526231}
   - component: {fileID: 3928688289614916483}
   m_Layer: 0
-  m_Name: 'EyeBall '
+  m_Name: EyeBall
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -319,7 +319,7 @@ GameObject:
   - component: {fileID: 2894745025028755263}
   - component: {fileID: 3864989955106470738}
   m_Layer: 0
-  m_Name: 'CosmicEye_A '
+  m_Name: CosmicEye_A
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -370,7 +370,7 @@ MonoBehaviour:
   viewAngle: 45
   occlusionMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 129
   rayStartOffset: 0.9
   detectionTime: 0.6
   seenSanityDrainPerSecond: 12
