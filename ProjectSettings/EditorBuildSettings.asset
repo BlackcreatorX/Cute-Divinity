@@ -6,6 +6,12 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/Scenes/MainMenuCharly.unity
+    guid: 21511baef7cac834e8757ca046f59425
+  - enabled: 1
+    path: Assets/Scenes/Charly.unity
+    guid: 5214920c697c8114b8439008be06dd27
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
